@@ -11,6 +11,61 @@ Gain more practical experience by using this repository that contains a Python W
 1. Enable your [GitHub Copilot service](https://github.com/github-copilot/signup)
 1. Open [this repository with Codespaces](https://codespaces.new/MicrosoftDocs/mslearn-copilot-codespaces-python)
 
+## Getting Started
+
+### Installation
+
+1. **Install dependencies** from the `requirements.txt` file:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+### Running the Project
+
+#### Start the API Server
+
+Run the FastAPI development server:
+```bash
+uvicorn main:app --reload
+```
+
+The API will be available at `http://localhost:8000`
+
+#### Access the API Documentation
+
+Open your browser and navigate to:
+- **Interactive API docs (Swagger UI)**: `http://localhost:8000/docs`
+- **Alternative API docs (ReDoc)**: `http://localhost:8000/redoc`
+
+### Available Endpoints
+
+- **GET `/`** - Redirects to the API documentation
+- **GET `/countries`** - Returns a list of all available countries
+- **GET `/countries/{country}/cities`** - Returns a list of cities for a given country
+  - Example: `/countries/Spain/cities` → `["Seville"]`
+- **GET `/countries/{country}/{city}/{month}`** - Returns weather data for a specific location and month
+  - Example: `/countries/Spain/Seville/January` → `{"high": 61, "low": 41}`
+
+### Running Tests
+
+Run the test suite using pytest:
+```bash
+pytest test_main.py -v
+```
+
+This will execute all test cases and display the results in verbose mode.
+
+**Test Coverage:**
+- `test_root` - Verifies API documentation redirect
+- `test_countries` - Verifies all countries are returned
+- `test_cities_spain` - Tests cities endpoint for Spain
+- `test_cities_england` - Tests cities endpoint for England
+- `test_cities_france` - Tests cities endpoint for France
+- `test_cities_germany` - Tests cities endpoint for Germany
+- `test_cities_peru` - Tests cities endpoint for Peru
+- `test_cities_portugal` - Tests cities endpoint for Portugal
+- `test_cities_italy` - Tests cities endpoint for Italy
+
 ## 💪🏽 Exercise
 The current API is not exposing country/{country} which needs to be implemented to list cities. The route should allow only GET HTTP requests with a JSON response providing information from the historical high and low for that country, city, and given month.
 
